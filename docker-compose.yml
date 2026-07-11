@@ -1,0 +1,17 @@
+services:
+  ragserve:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RAGSERVE_DB_PATH: /data/ragserve.db
+      # Switch to OpenAI-backed embeddings and answers:
+      # RAGSERVE_EMBEDDER: openai
+      # RAGSERVE_ANSWERER: openai
+      # OPENAI_API_KEY: ${OPENAI_API_KEY}
+    volumes:
+      - ragserve-data:/data
+    restart: unless-stopped
+
+volumes:
+  ragserve-data:
