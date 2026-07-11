@@ -1,4 +1,4 @@
-# RAGLite
+# ragserve
 
 A small, self-contained retrieval-augmented generation (RAG) service.
 
