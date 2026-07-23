@@ -28,21 +28,6 @@ is simple, portable, easy to debug, and fast enough.
 - **Ops**: Dockerfile, docker-compose, GitHub Actions CI (lint, tests on
   three Python versions, Docker build + smoke test)
 
-## Architecture
-
-```
-            ingest                                query
-  .md/.txt ────────► chunker ──► embedder ──►  ┌─────────┐
-                                               │ SQLite  │
-  question ────────► embedder ──► cosine ────► │  store  │
-                                    │          └─────────┘
-                                    ▼
-                          top-k chunks ──► answerer ──► answer + sources
-```
-
-Every component sits behind a small interface (`Embedder`, `Answerer`),
-so swapping in a different provider is a single class.
-
 ## Quickstart
 
 ```bash
